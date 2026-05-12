@@ -1,0 +1,211 @@
+.jersey-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.jersey-card:hover {
+  border-color: rgba(255,107,107,0.3);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3), var(--clr-primary-shadow);
+  transform: translateY(-4px);
+}
+
+[data-theme="light"] .jersey-card { box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+[data-theme="light"] .jersey-card:hover {
+  box-shadow: 0 12px 36px rgba(0,0,0,0.12), var(--clr-primary-shadow);
+}
+
+.jersey-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+}
+
+/* 3D Flip */
+.jersey-card__flip {
+  position: relative;
+  height: 230px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.jersey-card__flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.jersey-card__flip.flipped .jersey-card__flip-inner {
+  transform: rotateY(180deg);
+}
+
+.jersey-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.jersey-card__face--back {
+  transform: rotateY(180deg);
+  background: var(--clr-surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.jersey-card__image-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-surface);
+}
+
+.jersey-card__real-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 12px;
+}
+
+.jersey-card__flip:hover .jersey-card__real-image {
+  transform: scale(1.08) translateY(-5px);
+}
+
+.jersey-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.15) 100%);
+  pointer-events: none;
+}
+
+.jersey-card__flip-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  font-size: 0.65rem;
+  color: var(--clr-muted);
+  opacity: 0;
+  transition: var(--transition);
+}
+.jersey-card__flip:hover .jersey-card__flip-hint { opacity: 1; }
+
+.jersey-card__back-info { width: 100%; }
+.jersey-card__back-info h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--clr-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.jersey-card__feature {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--clr-muted);
+  margin-bottom: 4px;
+}
+.jersey-card__feature svg { color: var(--clr-blue); }
+.jersey-card__desc {
+  font-size: 0.74rem;
+  color: var(--clr-muted);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+/* Info section */
+.jersey-card__info {
+  padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jersey-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+}
+
+.jersey-card__name { font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+.jersey-card__sport {
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  color: var(--clr-blue);
+  font-weight: 500;
+}
+
+/* Color swatches */
+.jersey-card__colors {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.jersey-card__color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.jersey-card__color-swatch.active {
+  border-color: var(--clr-primary);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px var(--clr-bg), 0 0 0 4px var(--clr-primary);
+}
+
+/* Sizes */
+.jersey-card__sizes { display: flex; gap: 6px; flex-wrap: wrap; }
+.jersey-card__size {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--clr-surface2);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.jersey-card__size:hover { border-color: var(--clr-primary); color: var(--clr-primary); }
+.jersey-card__size.active {
+  background: var(--clr-primary);
+  color: #fff;
+  border-color: var(--clr-primary);
+  font-weight: 700;
+}
+
+.jersey-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--clr-border);
+}
+
+.jersey-card__add-btn { padding: 9px 14px; font-size: 0.82rem; gap: 5px; }
+
+@media (max-width: 480px) {
+  .jersey-card__flip { height: 190px; }
+  .jersey-card__info { padding: 12px; }
+}

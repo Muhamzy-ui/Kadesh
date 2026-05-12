@@ -1,0 +1,175 @@
+.shop-page { padding-top: 130px; }
+
+.shop-page__hero {
+  position: relative;
+  padding: 50px 0 32px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.shop-page__hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,107,107,0.05) 0%, transparent 60%);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+[data-theme="light"] .shop-page__hero-bg {
+  background: linear-gradient(135deg, rgba(232,74,95,0.04) 0%, transparent 60%);
+}
+
+.shop-page__eyebrow {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+
+/* Filter Bar */
+.shop-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0 28px;
+  border-bottom: 1px solid var(--clr-border);
+  margin-bottom: 28px;
+}
+
+.shop-filters__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  padding: 10px 16px;
+  flex: 1;
+  min-width: 160px;
+  max-width: 280px;
+  color: var(--clr-muted);
+  transition: var(--transition);
+}
+.shop-filters__search:focus-within { border-color: var(--clr-primary); color: var(--clr-primary); }
+.shop-filters__search input {
+  background: none; border: none; outline: none;
+  color: var(--clr-text); font-family: var(--font-body); font-size: 0.88rem; width: 100%;
+}
+.shop-filters__search input::placeholder { color: var(--clr-muted); }
+
+.shop-filters__sports {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shop-filters__sport-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-muted);
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: capitalize;
+}
+.shop-filters__sport-btn:hover { border-color: var(--clr-primary); color: var(--clr-primary); }
+.shop-filters__sport-btn.active {
+  background: var(--clr-primary);
+  color: #fff;
+  border-color: var(--clr-primary);
+  font-weight: 700;
+}
+
+.shop-filters__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+/* Toggle */
+.shop-filters__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--clr-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.shop-filters__toggle input { display: none; }
+.shop-filters__toggle-track {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--clr-surface2);
+  border: 1px solid var(--clr-border);
+  position: relative;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.shop-filters__toggle-track::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--clr-muted);
+  transition: var(--transition);
+}
+.shop-filters__toggle input:checked + .shop-filters__toggle-track {
+  background: var(--clr-primary-dim);
+  border-color: var(--clr-primary);
+}
+.shop-filters__toggle input:checked + .shop-filters__toggle-track::after {
+  left: 18px;
+  background: var(--clr-primary);
+}
+
+.shop-filters__sort {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  padding: 7px 14px;
+  color: var(--clr-muted);
+  font-size: 0.82rem;
+  transition: var(--transition);
+}
+.shop-filters__sort:hover { border-color: var(--clr-primary); }
+.shop-filters__sort select {
+  background: none; border: none; outline: none;
+  color: var(--clr-text); font-family: var(--font-body); font-size: 0.82rem; cursor: pointer;
+}
+
+.shop-grid { padding-bottom: 80px; }
+
+.shop-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--clr-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  font-size: 1rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .shop-filters { flex-direction: column; align-items: stretch; }
+  .shop-filters__search { max-width: 100%; }
+  .shop-filters__right { margin-left: 0; width: 100%; justify-content: space-between; }
+  .shop-filters__sports { justify-content: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .shop-filters__sport-btn { padding: 6px 10px; font-size: 0.76rem; }
+  .shop-filters__right { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
